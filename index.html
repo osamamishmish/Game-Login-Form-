@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gamer Sign up Form</title>
+    <link rel="stylesheet" href="index.css" />
+     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap"
+          rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="main">
+            <div class="header">
+            <img src="./gamer-sign-up-form-main/assets/images/logo.svg" />
+            <p class="join-title"><span>//</span><span>join the nexus</span></p>
+            <p>initialize your neoncore identity</p>
+            </div>
+           <div class="card">
+            <div class="top"></div>
+            <p class="user">UNASSIGNED</p>
+            <div class="status-container">
+                
+            </div>
+
+           </div>
+        </div>
+        <div  class="form">
+            <div class="form-header">
+                <p>OPERATOR</p>
+                <p>ALL FIELDS REQUIRED</p>
+                
+            </div>
+            <hr>
+        <form id="signup-form" novalidate>
+            <label></label>
+            <div class="user-container">
+                <input class="form-control user-input" type="text" placeholder="e.g. Vortex007" aria-label="default input example" 
+                    pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[_\-])[a-zA-Z0-9_\-]{3,20}"
+                    minlength="3"
+                    maxlength="20"
+                    required/>
+                    
+                <img src="./gamer-sign-up-form-main/assets/images/icon-tick-20.svg" class="user-icon hide" />
+                <small>3–20 characters, at least one uppercase, one lowercase, one number, and one underscore (_) or hyphen (-).</small>
+            </div>
+            
+            <label></label>
+            <div class="email-container">
+                <input type="email" class="form-control email" id="exampleFormControlInput1" placeholder="name@example.com" required>
+                <img src="./gamer-sign-up-form-main/assets/images/icon-tick-20.svg" class="email-icon hide" />
+                <small>Please enter a valid email address.</small>
+            </div>
+           
+           <label></label>
+          <div class="password-container">
+                <div class="input-wrapper">
+                    <input
+                    id="password"
+                    class="form-control"
+                    type="password"
+                    placeholder="Password"
+                    aria-label="Password"
+                    required
+                    />
+                <img src="./gamer-sign-up-form-main/assets/images/icon-tick-20.svg" class="password-icon hide" />
+                    <button type="button" class="toggle-password" >
+                    <img class="eye-on" src="./gamer-sign-up-form-main/assets/images/icon-eye.svg" alt="" />
+                    <img class="eye-off hide" src="./gamer-sign-up-form-main/assets/images/icon-eye-off.svg" alt="" />
+                    </button>
+                </div>
+                <div class="strength-bar">
+                    <div class="strength-fill"></div>
+                    </div>
+
+                    <div class="password-info">
+                    <small>At least 8 characters</small>
+                    <span class="strength-text"></span>
+                    </div>          
+            </div>
+           
+            <label></label>
+          <div class="confirm-container">
+  <div class="input-wrapper">
+    <input
+      id="confirm-password"
+      class="form-control"
+      type="password"
+      placeholder="Confirm Password"
+      aria-label="Confirm Password"
+      required
+    />
+
+    <img src="./gamer-sign-up-form-main/assets/images/icon-tick-20.svg" class="confirm-icon hide" alt="" />
+
+    <button type="button" class="toggle-confirm" id="toggle-confirm" aria-label="Show password">
+      <img class="eye-on" src="./gamer-sign-up-form-main/assets/images/icon-eye.svg" alt="" />
+      <img class="eye-off hide" src="./gamer-sign-up-form-main/assets/images/icon-eye-off.svg" alt="" />
+    </button>
+  </div>
+</div>
+            <div class="terms">
+                <input type="checkbox" required/>
+                <p>I Accept the <span class="hover-styling">Terms</span> And Private<span class="hover-styling"> policy</span></p>
+            </div>
+            
+            <button class="submit">INITIALIZE ACCOUNT</button>
+            <p>Already an operator? <span class="hover-styling">sign in</span> </p>
+              
+        </form>
+        </div>
+        
+    </div>
+    
+
+    <script src="index.js"></script>
+</body>
+</html>

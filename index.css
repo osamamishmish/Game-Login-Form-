@@ -1,0 +1,561 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body{
+    background-color: hsl(210 39% 7%);
+}
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;      /* توسيط أفقي + عمودي للـ container */
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 2fr 4fr 4fr 2fr;
+    column-gap: 15px;
+    width: 100%;                  /* CHANGED: عشان الأعمدة تاخد عرض الصفحة كلها */
+    height: 100vh;                /* CHANGED: بدل min-height */
+    grid-template-rows: 80vh;     /* CHANGED: صف واحد ارتفاعه ثابت، main و form بياخدوه سوا */
+    align-content: center;        /* CHANGED: توسيط الصف عمودياً في الصفحة */
+    align-items: stretch;         /* CHANGED: main و form نفس الارتفاع (متوازيين) */
+    justify-content: center;
+}
+
+/* بيحط الـ main والـ form في العمودين اللي في النص */
+.container > .main { grid-column: 2; }
+.container > .form { grid-column: 3; }
+.main{
+    display: flex;
+    flex-flow:column;   
+    justify-content:flex-start;
+    align-self:stretch;           /* CHANGED: كانت center */
+    color:hsl(211 18% 68%);
+    grid-column: 2/3;
+    /* height:70%;*/
+     /* height:70%; */
+     /* CHANGED: اتشالوا margin-top/margin-bottom:auto لأنهم كانوا بيمنعوا الـ main يتمدد زي الـ form */
+    
+    
+
+}
+.header  p:first-of-type   {
+color:hsl(204 60% 97%);
+font-family: Orbitron;
+font-size:55px;
+font-weight: bold;
+
+}
+.header{
+    border-bottom: 1px solid hsl(211 18% 68%);
+}
+.user{
+    color:hsl(204 60% 97%);
+font-family: Orbitron;
+    font-size:40px;
+}
+.join-title{
+    display:flex;
+    flex-flow:row;
+    justify-content:space-between;
+}
+.form{
+    display:flex;
+        height:100%;
+    grid-column: 3/4;
+   
+    background-color: hsl(211 30% 13%);
+    color:hsl(211 18% 68%);
+    flex-flow:column;
+}
+form ,.form-header{
+    display:flex;
+    flex-flow:column;
+    width:80%;
+    justify-content:flex-start;
+    margin-left:auto;
+    margin-right:auto;
+    align-items:space-between;
+   
+    height:85%;
+     align-self:center;
+    
+}
+.terms{
+    display:flex;
+    flex-flow:row;
+    justify-content:flex-start;
+    align-self:flex-end;
+    align-items:center;
+    width:100%;
+    height:5%;
+    margin-top:auto;
+    margin-bottom:auto;
+}
+input[type="text"] , input[type="email"] ,input[type="password"]{
+    background-color: hsl(214 37% 4%);
+    height:35px;
+    margin-bottom:auto;
+    color:white;
+}
+.menu{
+    display:flex;
+    flex-flow:row;
+    justify-content:space-around;
+
+}
+hr{
+    display:flex;
+    justify-content:center;
+    width:70%;
+    border: 1px solid hsl(211 18% 68%);
+    height:0px;
+}
+.sign{
+   color: hsl(77 90% 59%);
+}
+.form-header{
+    flex-flow:row;
+    height:10%;
+    justify-content:space-between;
+    align-items:center
+    
+}
+.form hr{
+    width:90%;
+}
+.form-header p:first-of-type{
+    color:hsl(204 60% 97%);
+    font-family: Orbitron;
+    font-size:smaller;
+    font-weight: bold;
+}
+.form-header p:last-of-type{
+    color:hsl(211 18% 68%);
+    font-family: Orbitron;
+    font-size:smaller;
+    font-weight: bold;
+}
+input[type="checkbox"]{
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 20px;
+    height: 20px;
+
+    border: 2px solid #777;
+    border-radius: 4px;
+
+    background-color: transparent;
+    cursor: pointer;
+
+    display: inline-grid;
+    place-content: center;
+    /* accent-color:hsl(214 37% 4%); */
+}
+input[type="checkbox"]:checked {
+    background-color: #7cfc00;
+    border-color: #7cfc00;
+}
+
+/* Checkmark */
+input[type="checkbox"]:checked::before {
+    content: "✓";
+    color: black;
+    font-size: 15px;
+    font-weight: bold;
+}
+button[type="submit"]{
+    background-color:hsl(77 90% 59%);
+    color:black;
+    height:35px;
+    border:none;
+    font-family: Orbitron;
+    font-weight: bold;
+    width:100;
+}
+button[type="submit"]:hover{
+    background-color: hsl(204 60% 97%);
+    color:hsl(214 37% 4%);
+    border:2px solid hsl(214 37% 4%);
+    font-family: Orbitron;
+    font-weight: bold;
+}
+.hover-styling:hover{
+    color:hsl(77 90% 59%);
+    cursor:pointer;
+    text-decoration:underline;
+}
+.user-container , .email-container {
+     position: relative;
+     margin-bottom:15px;
+}
+.password-container , .confirm-container{
+    width:100%;
+}
+.user-container input ,.email-container input ,.password-container input ,.confirm-container input{
+    width:100%;
+    bottom:auto;
+}
+.user-container input:focus , .email-container input:focus ,.password-container input:focus ,.confirm-container input:focus{
+    border: 2px solid hsl(77 90% 59%);
+    outline:2px solid #7cfc00;
+}
+.user-icon , .email-icon ,.password-icon ,.confirm-icon{
+    position: absolute;
+    right: 12px;
+    top: 10px;
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+.password-icon ,.confirm-icon{
+    right:35px;
+}
+.hide{
+    display:none;
+}
+.input-wrapper {
+  position: relative;
+}
+
+.input-wrapper .form-control {
+  /* width: 100%; */
+  padding-right: 45px; /* مساحة للأيقونة عشان النص ما يتداخلش معاها */
+}
+
+.toggle-password , .toggle-confirm {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+
+.toggle-password img .toggle-confirm img {
+  width: 20px;
+  height: 20px;
+}
+
+
+.strength-bar {
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.strength-fill {
+  height: 100%;
+  width: 0;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.password-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.strength-text {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.confirm-container {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.confirm-icon {
+  position: absolute;
+  top: 50%;
+  right: 42px;                 /* على شمال العين */
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+#confirm-password {
+  width: 100%;
+  padding-right: 75px;         /* مساحة للأيقونتين */
+}
+
+.hide {
+  display: none !important;
+}
+.accepted-container{
+    display: flex;
+    flex-flow:column;
+    justify-content:center;
+    align-items:center;
+    width:100%;
+}
+.accepted-container img{
+    display: flex;
+    justify-content:flex-start;
+
+}
+.accepted-container button{
+    background-color: #7cfc00;
+    color:black;
+    width:fit-content;
+    height:50px;
+    border:none;
+}
+.accept-header{
+    display: flex;
+    flex-flow:row;
+    justify-content:flex-start;
+    align-items:center;
+}
+.accept-header span{
+    color: #7cfc00;
+   display: block;
+    font-size: 2em;
+    margin-block-start: 0.67em;
+    margin-block-end: 0.67em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    unicode-bidi: isolate;
+
+}
+.accept-header h1{
+    color:#e5e7eb;
+}
+.accepted-container p span{
+
+ color:#7cfc00;
+ font-size:large;
+}
+
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+/* Tablet */
+@media (max-width: 1024px) {
+
+    .container {
+        grid-template-columns: 1fr 1.2fr;
+        grid-template-rows: minmax(70vh, auto);
+        width: 95%;
+        height: auto;
+        min-height: 100vh;
+        gap: 20px;
+        align-content: center;
+    }
+
+    .container > .main {
+        grid-column: 1;
+    }
+
+    .container > .form {
+        grid-column: 2;
+    }
+
+    .main {
+        width: 100%;
+    }
+
+    .header p:first-of-type {
+        font-size: 40px;
+    }
+
+    .user {
+        font-size: 30px;
+    }
+
+    .form {
+        min-width: 0;
+    }
+
+    form, .form-header {
+        width: 90%;
+    }
+
+}
+
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    html, body {
+        min-height: 100%;
+    }
+
+    body {
+        display: block;
+        min-height: 100vh;
+    }
+
+    .container {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        width: 100%;
+        height: auto;
+        min-height: 100vh;
+        padding: 25px 16px;
+        gap: 30px;
+        align-content: start;
+    }
+
+    /* Main Section */
+    .container > .main {
+        grid-column: 1;
+    }
+
+    .main {
+        width: 100%;
+        height: auto;
+    }
+
+    .header p:first-of-type {
+        font-size: clamp(28px, 8vw, 40px);
+    }
+
+    .user {
+        font-size: clamp(22px, 6vw, 30px);
+    }
+
+    .join-title {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    /* Form Section */
+    .container > .form {
+        grid-column: 1;
+    }
+
+    .form {
+        width: 100%;
+        height: auto;
+        min-height: 550px;
+        padding: 25px 0;
+    }
+
+    form {
+        width: 90%;
+        height: auto;
+        gap: 12px;
+    }
+
+    .form-header {
+        width: 90%;
+        height: auto;
+        min-height: 45px;
+    }
+
+    .form-header p {
+        font-size: 12px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+        width: 100%;
+        margin-bottom: 0;
+    }
+
+    .user-container,
+    .email-container {
+        margin-bottom: 10px;
+    }
+
+    .password-container,
+    .confirm-container {
+        width: 100%;
+    }
+
+    .confirm-container {
+        margin-top: 5px;
+    }
+
+    .terms {
+        width: 100%;
+        height: auto;
+        align-self: stretch;
+        margin: 12px 0;
+        flex-wrap: wrap;
+    }
+
+    button[type="submit"] {
+        width: 100%;
+        min-height: 40px;
+    }
+
+    /* Accepted Section */
+    .accepted-container {
+        width: 100%;
+        padding: 20px 10px;
+    }
+
+    .accepted-container img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .accept-header {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .accept-header h1 {
+        font-size: 25px;
+    }
+
+    .accepted-container button {
+        max-width: 100%;
+        padding: 0 15px;
+    }
+
+}
+
+
+/* Small Mobile */
+@media (max-width: 380px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .header p:first-of-type {
+        font-size: 27px;
+    }
+
+    .user {
+        font-size: 22px;
+    }
+
+    .form {
+        min-height: 520px;
+    }
+
+    .form-header p {
+        font-size: 10px;
+    }
+
+    .terms {
+        font-size: 12px;
+    }
+
+}
