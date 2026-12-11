@@ -205,23 +205,7 @@ termsCheckbox.addEventListener("change", () => {
 
 
 
-//ACCEPTED LOG IN
-// let theSubmit=document.querySelector(".submit");
-// let theFormContainer=document.querySelector(".form");
-// theSubmit.addEventListener("click",()=>{
-//        statusContainer.children.map((e)=>{
-//         if(e.children[2]==="Ok"){
-//             theFormContainer.innerHTML=`<div class="accepted-container">
-//             <img src="./gamer-sign-up-form-main/assets/images/icon-hex-check.svg" />
-//             <div class="accept-header">
-//             <span>//</span><p>HANDSHAKE COMPLETE</p>
-//             </div>
-//             <p>Operator ${userName} provisioned. Your Account is Ready</p>
-//             <button>COMPLETE TO SIGN IN</button>
-//             </div>`
-//         }
-//        })
-// });
+
 const form = document.querySelector("#signup-form");
 const theFormContainer = document.querySelector(".form");
 
